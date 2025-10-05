@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Enums;
+namespace App\Domains\Wallet\Enums;
 
 enum WalletStatusEnum: int
 {

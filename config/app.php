@@ -123,4 +123,12 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'providers' => [
+        /**
+         * Domain Service Providers...
+         */
+        App\Domains\Account\AccountServiceProvider::class,
+        App\Domains\Invoice\InvoiceServiceProvider::class,
+        App\Domains\Wallet\WalletServiceProvider::class,
+    ],
 ];

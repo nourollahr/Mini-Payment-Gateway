@@ -18,7 +18,8 @@ return new class extends Migration
             $table->string('type');
             $table->decimal('amount');
             $table->string('status');
-            $table->timestamp('expires_at');
+            $table->boolean('confirmed');
+            $table->timestamp('confirmed_at');
             $table->timestamps();
         });
     }

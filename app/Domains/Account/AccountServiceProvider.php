@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Domains\Account;
+
+use App\Domains\Account\Contracts\UserRepositoryInterface;
+use App\Domains\Account\Repositories\UserRepository;
+use Illuminate\Support\ServiceProvider;
+
+class AccountServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        parent::register();
+
+        $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
+    }
+}

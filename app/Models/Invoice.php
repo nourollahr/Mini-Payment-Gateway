@@ -3,8 +3,25 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Invoice extends Model
 {
-    //
+    protected $fillable = [
+        'user_id',
+        'amount',
+        'status',
+        'expires_at',
+        'paid_at',
+    ];
+
+    protected $casts = [
+        'expires_at' => 'datetime',
+        'paid_at' => 'datetime',
+    ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }
