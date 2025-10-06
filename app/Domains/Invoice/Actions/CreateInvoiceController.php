@@ -21,7 +21,7 @@ class CreateInvoiceController extends Controller
         $invoice = $this->invoiceRepository->create([
             'user_id' => auth()->id(),
             'amount' => $data['amount'],
-            'status' => InvoiceStatusEnum::PENDING,
+            'status' => InvoiceStatusEnum::PAYMENT_PENDING,
             'expires_at' => now()->addMinutes(30),
             'paid_at' => null,
         ]);

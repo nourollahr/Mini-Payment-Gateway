@@ -11,15 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('transactions', function (Blueprint $table) {
+        Schema::create('wallet_transactions', function (Blueprint $table) {
             $table->id();
+            $table->foreignUuid('wallet_uuid')->constrained('wallets');
             $table->foreignId('invoice_id')->constrained('invoices');
-            $table->foreignId('wallet_id')->constrained('wallets');
-            $table->string('type'); // TransactionTypeEnum
+            $table->morphs('owner');
+            $table->unsignedTinyInteger('type'); // WalletTransactionTypeEnum
             $table->decimal('amount');
-            $table->string('status'); // TransactionStatusEnum
-            $table->boolean('confirmed');
-            $table->timestamp('confirmed_at');
+            $table->unsignedTinyInteger('status'); // WalletTransactionStatusEnum
+            $table->string('tracking_code')->nullable();
+            $table->timestamp('paid_at')->nullable();
             $table->timestamps();
         });
     }
@@ -29,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('transactions');
+        Schema::dropIfExists('wallet_transactions');
     }
 };

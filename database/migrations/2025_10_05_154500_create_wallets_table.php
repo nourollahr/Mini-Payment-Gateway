@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -13,9 +14,10 @@ return new class extends Migration
     {
         Schema::create('wallets', function (Blueprint $table) {
             $table->id();
+            $table->uuid('id')->primary()->default(new Expression('(gen_random_uuid())'));
             $table->foreignId('user_id')->constrained('users');
             $table->decimal('balance');
-            $table->string('status'); // WalletStatusEnum
+            $table->unsignedTinyInteger('status'); // WalletStatusEnum
             $table->timestamps();
         });
     }

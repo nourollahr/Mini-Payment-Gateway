@@ -2,7 +2,7 @@
 
 namespace App\Domains\Wallet\Enums;
 
-enum TransactionTypeEnum: int
+enum WalletTransactionTypeEnum: int
 {
     case REFUND = 1;
     case WITHDRAW = 2;

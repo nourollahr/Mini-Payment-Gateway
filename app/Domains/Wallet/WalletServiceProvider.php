@@ -3,7 +3,9 @@
 namespace App\Domains\Wallet;
 
 use App\Domains\Wallet\Contracts\WalletRepositoryInterface;
+use App\Domains\Wallet\Contracts\WalletTransactionRepositoryInterface;
 use App\Domains\Wallet\Repositories\WalletRepository;
+use App\Domains\Wallet\Repositories\WalletTransactionRepository;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
@@ -14,6 +16,7 @@ class WalletServiceProvider extends ServiceProvider
         parent::register();
 
         $this->app->bind(WalletRepositoryInterface::class, WalletRepository::class);
+        $this->app->bind(WalletTransactionRepositoryInterface::class, WalletTransactionRepository::class);
     }
 
     public function boot(): void

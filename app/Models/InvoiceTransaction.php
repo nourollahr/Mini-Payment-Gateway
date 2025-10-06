@@ -2,28 +2,24 @@
 
 namespace App\Models;
 
-use App\Domains\Wallet\Enums\TransactionStatusEnum;
-use App\Domains\Wallet\Enums\TransactionTypeEnum;
+use App\Domains\Invoice\Enums\InvoiceTransactionStatusEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Transaction extends Model
+class InvoiceTransaction extends Model
 {
     protected $fillable = [
+        'code',
         'invoice_id',
         'wallet_id',
-        'type',
         'amount',
         'status',
-        'confirmed',
         'confirmed_at',
     ];
 
     protected $casts = [
         'confirmed_at' => 'datetime',
-        'type' => TransactionTypeEnum::class,
-        'status' => TransactionStatusEnum::class,
-        'confirmed' => 'boolean',
+        'status' => InvoiceTransactionStatusEnum::class,
     ];
 
     public function invoice(): BelongsTo

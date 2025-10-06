@@ -3,7 +3,9 @@
 namespace App\Domains\Invoice;
 
 use App\Domains\Invoice\Contracts\InvoiceRepositoryInterface;
+use App\Domains\Invoice\Contracts\InvoiceTransactionRepositoryInterface;
 use App\Domains\Invoice\Repositories\InvoiceRepository;
+use App\Domains\Invoice\Repositories\InvoiceTransactionRepository;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
@@ -14,6 +16,7 @@ class InvoiceServiceProvider extends ServiceProvider
         parent::register();
 
         $this->app->bind(InvoiceRepositoryInterface::class, InvoiceRepository::class);
+        $this->app->bind(InvoiceTransactionRepositoryInterface::class, InvoiceTransactionRepository::class);
     }
 
     public function boot(): void
