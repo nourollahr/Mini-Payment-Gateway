@@ -2,6 +2,7 @@
 
 namespace App\Services\Payment\Conditions;
 
+use App\Domains\Account\Enums\UserStatusEnum;
 use App\Exceptions\PaymentException;
 use Closure;
 
@@ -14,7 +15,7 @@ class CheckUserStatus
     {
         $user = $payload['user'];
 
-        if ($user->status !== 'active') {
+        if ($user->status !== UserStatusEnum::ACTIVE) {
             throw PaymentException::userIsNotActive();
         }
 

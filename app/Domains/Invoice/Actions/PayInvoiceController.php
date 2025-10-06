@@ -7,7 +7,9 @@ use App\Domains\Invoice\Contracts\InvoiceRepositoryInterface;
 use App\Domains\Wallet\Contracts\WalletRepositoryInterface;
 use App\Http\Controllers\Controller;
 use App\Models\Invoice;
+use App\Services\Payment\Conditions\CheckInvoiceOwnership;
 use App\Services\Payment\Conditions\CheckUserStatus;
+use App\Services\Payment\Conditions\CheckWalletStatus;
 use App\SharedKernel\DTOs\InvoiceDTO;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
@@ -66,6 +68,7 @@ class PayInvoiceController extends Controller
                         'status' => 'pending',
                         'confirmed' => false,
                     ]);
+
                     return $transaction;
                 });
             });

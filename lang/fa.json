@@ -1,3 +1,5 @@
 {
-    "User Is Not Active." : "اکانت شما غیرفعال است."
+    "User Is Not Active." : "اکانت شما غیرفعال است.",
+    "Wallet Is Not Active." : "کیف پول شما غیرفعال است.",
+    "Invoice Is Not Ownership this user." : "مالکیت فاکتور متعلق به این کاربر نیست."
 }
