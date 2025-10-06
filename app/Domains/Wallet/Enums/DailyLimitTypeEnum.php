@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SharedKernel\Enums;
+namespace App\Domains\Wallet\Enums;
 
 enum DailyLimitTypeEnum: string
 {
