@@ -2,15 +2,15 @@
 
 namespace App\Domains\Invoice\Actions;
 
-use App\Domains\Account\Contracts\UserRepositoryInterface;
+use App\Domains\Invoice\Contracts\InvoiceRepositoryInterface;
 use App\Domains\Invoice\Enums\InvoiceStatusEnum;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class InvoiceController extends Controller
+class CreateInvoiceController extends Controller
 {
-    public function __construct(protected UserRepositoryInterface $userRepository) {}
+    public function __construct(protected InvoiceRepositoryInterface $invoiceRepository) {}
 
     public function create(Request $request): JsonResponse
     {
@@ -18,7 +18,7 @@ class InvoiceController extends Controller
             'amount' => ['required', 'numeric', 'min:1'],
         ]);
 
-        $invoice = $this->userRepository->create([
+        $invoice = $this->invoiceRepository->create([
             'user_id' => auth()->id(),
             'amount' => $data['amount'],
             'status' => InvoiceStatusEnum::PENDING,

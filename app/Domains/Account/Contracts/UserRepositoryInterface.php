@@ -2,6 +2,6 @@
 
 namespace App\Domains\Account\Contracts;
 
-use App\Repositories\RepositoryInterface;
+use App\SharedKernel\Repositories\RepositoryInterface;
 
 interface UserRepositoryInterface extends RepositoryInterface {}

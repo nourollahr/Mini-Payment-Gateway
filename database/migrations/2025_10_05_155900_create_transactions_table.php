@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('invoice_id')->constrained('invoices');
             $table->foreignId('wallet_id')->constrained('wallets');
-            $table->string('type');
+            $table->string('type'); // TransactionTypeEnum
             $table->decimal('amount');
-            $table->string('status');
+            $table->string('status'); // TransactionStatusEnum
             $table->boolean('confirmed');
             $table->timestamp('confirmed_at');
             $table->timestamps();

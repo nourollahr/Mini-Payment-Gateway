@@ -2,6 +2,6 @@
 
 namespace App\Domains\Wallet\Contracts;
 
-use App\Repositories\RepositoryInterface;
+use App\SharedKernel\Repositories\RepositoryInterface;
 
 interface WalletRepositoryInterface extends RepositoryInterface {}

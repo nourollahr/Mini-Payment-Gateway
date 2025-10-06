@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users');
             $table->decimal('balance');
-            $table->string('status');
+            $table->string('status'); // WalletStatusEnum
             $table->timestamps();
         });
     }
