@@ -2,6 +2,6 @@
 
 namespace App\Domains\Invoice\Contracts;
 
-use App\SharedKernel\Repositories\RepositoryInterface;
+use App\SharedKernel\Repositories\Contracts\RepositoryInterface;
 
 interface InvoiceRepositoryInterface extends RepositoryInterface {}

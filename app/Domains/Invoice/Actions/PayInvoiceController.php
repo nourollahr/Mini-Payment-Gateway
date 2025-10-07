@@ -4,12 +4,13 @@ namespace App\Domains\Invoice\Actions;
 
 use App\Domains\Account\Contracts\UserRepositoryInterface;
 use App\Domains\Invoice\Contracts\InvoiceRepositoryInterface;
+use App\Domains\Wallet\Actions\Services\Pipeline\PaymentPipeline;
 use App\Domains\Wallet\Contracts\WalletRepositoryInterface;
 use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Services\Payment\Conditions\CheckInvoiceOwnership;
-use App\Services\Payment\Conditions\CheckUserStatus;
-use App\Services\Payment\Conditions\CheckWalletStatus;
+use App\Services\Payment\Conditions\CheckUserIsActive;
+use App\Services\Payment\Conditions\CheckWalletIsActive;
 use App\SharedKernel\DTOs\InvoiceDTO;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
@@ -24,8 +25,17 @@ class PayInvoiceController extends Controller
         protected UserRepositoryInterface $userRepository,
     ) {}
 
-    public function pay(Request $request, Invoice $invoice): JsonResponse
+    public function pay(Request $request, PaymentPipeline $pipeline): JsonResponse
     {
+        $payload = [
+            'user' => $request->user(),
+            'wallet' => $request->user()->wallet,
+            'invoice' => Invoice::findOrFail($request->invoice_id),
+            'verification_code' => $request->input('code'),
+        ];
+
+        $pipeline->handle($payload);
+
         try {
             $invoiceDTO = InvoiceDTO::from($this->invoiceRepository->find($invoice->id));
         } catch (ModelNotFoundException) {
@@ -47,8 +57,8 @@ class PayInvoiceController extends Controller
         app(Pipeline::class)
             ->send(compact('user', 'wallet', 'invoice'))
             ->through([
-                CheckUserStatus::class,
-                CheckWalletStatus::class,
+                CheckUserIsActive::class,
+                CheckWalletIsActive::class,
                 CheckInvoiceOwnership::class,
                 CheckInvoiceExpiration::class,
                 CheckSufficientBalance::class,
@@ -72,5 +82,7 @@ class PayInvoiceController extends Controller
                     return $transaction;
                 });
             });
+
+        return response()->json(['message' => 'Invoice Paid with successful']);
     }
 }

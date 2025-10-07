@@ -18,7 +18,6 @@ return new class extends Migration
             $table->foreignId('wallet_id')->nullable()->constrained('wallets');
             $table->decimal('amount');
             $table->string('status'); // InvoiceTransactionStatusEnum
-            $table->timestamp('confirmed_at')->nullable(); // for 2FA
             $table->timestamp('paid_at')->nullable();
             $table->timestamps();
         });

@@ -1,21 +1,22 @@
 <?php
 
-namespace App\Services\Payment\Conditions;
+namespace App\Domains\Wallet\Actions\Services\Pipeline\Conditions;
 
 use App\Domains\Wallet\Enums\WalletStatusEnum;
 use App\Exceptions\PaymentException;
+use App\SharedKernel\DTOs\WalletDTO;
 use Closure;
 
-class CheckWalletStatus
+class CheckWalletIsActive
 {
     /**
      * @throws PaymentException
      */
     public function handle($payload, Closure $next)
     {
-        $wallet = $payload['wallet'];
+        $walletDTO = WalletDTO::from($payload['wallet']);
 
-        if ($wallet->status !== WalletStatusEnum::ACTIVE) {
+        if ($walletDTO->status !== WalletStatusEnum::ACTIVE) {
             throw PaymentException::walletIsNotActive();
         }
 

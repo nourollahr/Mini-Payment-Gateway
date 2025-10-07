@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users');
             $table->decimal('amount', 15, 2);
             $table->unsignedTinyInteger('status'); // InvoiceStatusEnum
+            $table->timestamp('confirmed_at')->nullable(); // for 2FA
             $table->timestamp('expires_at')->nullable();
             $table->timestamp('paid_at')->nullable();
             $table->timestamps();

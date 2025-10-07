@@ -20,8 +20,6 @@ class InvoiceTransactionDTO extends Data
 
     public InvoiceTransactionStatusEnum $status;
 
-    public ?Carbon $confirmed_at;
-
     public ?Carbon $paid_at;
 
     public ?Carbon $created_at;

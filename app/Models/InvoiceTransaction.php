@@ -14,11 +14,9 @@ class InvoiceTransaction extends Model
         'wallet_id',
         'amount',
         'status',
-        'confirmed_at',
     ];
 
     protected $casts = [
-        'confirmed_at' => 'datetime',
         'status' => InvoiceTransactionStatusEnum::class,
     ];
 

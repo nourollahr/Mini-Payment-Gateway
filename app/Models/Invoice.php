@@ -14,12 +14,14 @@ class Invoice extends Model
         'status',
         'expires_at',
         'paid_at',
+        'confirmed_at',
     ];
 
     protected $casts = [
         'expires_at' => 'datetime',
         'paid_at' => 'datetime',
         'status' => InvoiceStatusEnum::class,
+        'confirmed_at' => 'datetime',
     ];
 
     public function user(): BelongsTo

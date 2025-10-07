@@ -13,6 +13,8 @@ class InvoiceDTO extends Data
 
     public int $amount;
 
+    public ?Carbon $confirmed_at;
+
     public ?Carbon $expires_at;
 
     public ?Carbon $paid_at;

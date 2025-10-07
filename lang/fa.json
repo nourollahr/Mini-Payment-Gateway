@@ -1,5 +1,9 @@
 {
     "User Is Not Active." : "اکانت شما غیرفعال است.",
     "Wallet Is Not Active." : "کیف پول شما غیرفعال است.",
-    "Invoice Is Not Ownership this user." : "مالکیت فاکتور متعلق به این کاربر نیست."
+    "Invoice Is Not Ownership this user." : "مالکیت فاکتور متعلق به این کاربر نیست.",
+    "Invoice Is Expired" : "فاکتور منقضی شده است.",
+    "Insufficient wallet balance" : "موجودی کیف پول ناکافی هست.",
+    "Daily spending limit exceeded." : "محدودیت هزینه روزانه از حد مجاز فراتر رفت.",
+    "Invoice has not been confirmed via two-step verification." : "فاکتور از طریق تأیید دو مرحله ای تأیید نشده است."
 }
