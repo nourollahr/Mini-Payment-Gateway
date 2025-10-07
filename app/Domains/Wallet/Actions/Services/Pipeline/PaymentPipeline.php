@@ -15,23 +15,6 @@ use Illuminate\Pipeline\Pipeline;
 
 class PaymentPipeline
 {
-    //    public function handle(array $payload)
-    //    {
-    //        return app(Pipeline::class)
-    //            ->send($payload)
-    //            ->through([
-    //                CheckUserIsActive::class,
-    //                CheckWalletIsActive::class,
-    //                CheckInvoiceOwnership::class,
-    //                CheckInvoiceNotExpired::class,
-    //                CheckWalletHasSufficientBalance::class,
-    //                CheckDailyLimit::class,
-    //                ConfirmTwoStepVerification::class,
-    //                ProcessPayment::class,
-    //            ])
-    //            ->thenReturn();
-    //    }
-
     public function handlePay(array $payload)
     {
         return app(Pipeline::class)
