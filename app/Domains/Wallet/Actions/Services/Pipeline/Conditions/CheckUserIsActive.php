@@ -14,8 +14,8 @@ class CheckUserIsActive
      */
     public function handle($payload, Closure $next)
     {
-        $user = $payload['user'];
-        $userDTO = UserDTO::from($user);
+        /** @var UserDTO $userDTO */
+        $userDTO = $payload['user'];
 
         if ($userDTO->status !== UserStatusEnum::ACTIVE) {
             throw PaymentException::userIsNotActive();

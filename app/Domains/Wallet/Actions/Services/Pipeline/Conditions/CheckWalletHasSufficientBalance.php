@@ -14,11 +14,10 @@ class CheckWalletHasSufficientBalance
      */
     public function handle($payload, Closure $next)
     {
-        $invoice = $payload['invoice'];
-        $wallet = $payload['wallet'];
-
-        $invoiceDTO = InvoiceDTO::from($invoice);
-        $walletDTO = WalletDTO::from($wallet);
+        /** @var InvoiceDTO $invoiceDTO */
+        $invoiceDTO = $payload['invoice'];
+        /** @var WalletDTO $walletDTO */
+        $walletDTO = $payload['wallet'];
 
         if ($walletDTO->balance < $invoiceDTO->amount) {
             throw PaymentException::insufficientBalance();

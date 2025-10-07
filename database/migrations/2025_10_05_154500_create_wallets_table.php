@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('wallets', function (Blueprint $table) {
             $table->id();
-            $table->uuid('id')->primary()->default(new Expression('(gen_random_uuid())'));
+            $table->uuid()->primary()->default(new Expression('(gen_random_uuid())'));
             $table->foreignId('user_id')->constrained('users');
             $table->decimal('balance');
             $table->unsignedTinyInteger('status'); // WalletStatusEnum

@@ -10,6 +10,8 @@ class WalletDTO extends Data
 {
     public int $id;
 
+    public int $uuid;
+
     public int $user_id;
 
     public int $balance;

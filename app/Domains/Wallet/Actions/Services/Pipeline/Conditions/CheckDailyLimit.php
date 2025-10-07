@@ -19,8 +19,10 @@ class CheckDailyLimit
      */
     public function handle($payload, Closure $next)
     {
-        $invoiceDTO = InvoiceDTO::from($payload['invoice']);
-        $userDTO = UserDTO::from($payload['user']);
+        /** @var InvoiceDTO $invoiceDTO */
+        $invoiceDTO = $payload['invoice'];
+        /** @var UserDTO $userDTO */
+        $userDTO = $payload['user'];
 
         $dailyLimit = $this->dailyLimitRepository->firstWhere([
             'scope_id' => $userDTO->id,

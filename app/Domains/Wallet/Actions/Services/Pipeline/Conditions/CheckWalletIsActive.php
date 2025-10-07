@@ -14,7 +14,8 @@ class CheckWalletIsActive
      */
     public function handle($payload, Closure $next)
     {
-        $walletDTO = WalletDTO::from($payload['wallet']);
+        /** @var WalletDTO $walletDTO */
+        $walletDTO = $payload['wallet'];
 
         if ($walletDTO->status !== WalletStatusEnum::ACTIVE) {
             throw PaymentException::walletIsNotActive();

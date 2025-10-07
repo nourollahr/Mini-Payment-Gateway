@@ -13,8 +13,8 @@ class CheckInvoiceNotExpired
      */
     public function handle($payload, Closure $next)
     {
-        $invoice = $payload['invoice'];
-        $invoiceDTO = InvoiceDTO::from($invoice);
+        /** @var InvoiceDTO $invoiceDTO */
+        $invoiceDTO = $payload['invoice'];
 
         if ($invoiceDTO->expires_at >= now()) {
             throw PaymentException::invoiceIsExpired();
