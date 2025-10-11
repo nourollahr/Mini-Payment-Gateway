@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class WalletTransaction extends Model
 {
     protected $fillable = [
-        'wallet_uuid',
+        'wallet_id',
         'invoice_id',
         'owner_id',
         'owner_type',

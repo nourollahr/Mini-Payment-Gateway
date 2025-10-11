@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class InvoiceTransaction extends Model
 {
     protected $fillable = [
-        'code',
         'invoice_id',
         'wallet_id',
         'amount',

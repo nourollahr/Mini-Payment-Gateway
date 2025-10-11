@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('wallet_transactions', function (Blueprint $table) {
             $table->id();
-            $table->foreignUuid('wallet_uuid')->constrained('wallets');
+            $table->foreignId('wallet_id')->constrained('wallets');
             $table->foreignId('invoice_id')->constrained('invoices');
             $table->morphs('owner');
             $table->unsignedTinyInteger('type'); // WalletTransactionTypeEnum

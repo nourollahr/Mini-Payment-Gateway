@@ -21,4 +21,6 @@ class UserDTO extends Data
     public ?Carbon $created_at;
 
     public ?Carbon $updated_at;
+
+    public ?WalletDTO $wallet;
 }

@@ -17,4 +17,9 @@ abstract class BaseRepository extends L5BaseRepository implements RepositoryInte
     {
         return $this->model->where($where)->first($attributes);
     }
+
+    public function updateWhere(array $where, array $data): int
+    {
+        return $this->model->where($where)->update($data);
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Domains\Account\Enums\UserStatusEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -47,5 +48,10 @@ class User extends Authenticatable
             'password' => 'hashed',
             'status' => UserStatusEnum::class,
         ];
+    }
+
+    public function wallet(): hasOne
+    {
+        return $this->hasOne(Wallet::class);
     }
 }

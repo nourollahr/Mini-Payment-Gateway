@@ -10,8 +10,6 @@ class InvoiceTransactionDTO extends Data
 {
     public int $id;
 
-    public ?string $code;
-
     public int $invoice_id;
 
     public ?int $wallet_id;
@@ -25,4 +23,8 @@ class InvoiceTransactionDTO extends Data
     public ?Carbon $created_at;
 
     public ?Carbon $updated_at;
+
+    public ?InvoiceDTO $invoice;
+
+    public ?WalletDTO $wallet;
 }

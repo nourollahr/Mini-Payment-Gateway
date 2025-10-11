@@ -9,6 +9,8 @@ class InvoiceDTO extends Data
 {
     public int $id;
 
+    public ?string $code;
+
     public int $user_id;
 
     public int $amount;
@@ -23,5 +25,5 @@ class InvoiceDTO extends Data
 
     public ?Carbon $updated_at;
 
-    public ?Data $user;
+    public ?UserDTO $user;
 }

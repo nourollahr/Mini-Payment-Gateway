@@ -4,8 +4,8 @@ namespace App\Domains\Wallet\Actions\Services\Pipeline\Conditions;
 
 use App\Exceptions\PaymentException;
 use App\SharedKernel\DTOs\InvoiceDTO;
+use App\SharedKernel\DTOs\UserDTO;
 use Closure;
-use Illuminate\Support\Facades\Auth;
 
 class CheckInvoiceOwnership
 {
@@ -16,8 +16,10 @@ class CheckInvoiceOwnership
     {
         /** @var InvoiceDTO $invoiceDTO */
         $invoiceDTO = $payload['invoice'];
+        /** @var UserDTO $userDTO */
+        $userDTO = $payload['user'];
 
-        if ($invoiceDTO->user_id !== Auth::id()) {
+        if ($invoiceDTO->user_id !== $userDTO->id) {
             throw PaymentException::invoiceIsNotOwnership();
         }
 

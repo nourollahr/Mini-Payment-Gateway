@@ -1,5 +1,6 @@
 <?php
 
+use App\SharedKernel\Enums\CurrencyEnums;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
@@ -14,9 +15,11 @@ return new class extends Migration
     {
         Schema::create('wallets', function (Blueprint $table) {
             $table->id();
-            $table->uuid()->primary()->default(new Expression('(gen_random_uuid())'));
+            $table->uuid()->unique()->default(new Expression('(gen_random_uuid())'));
             $table->foreignId('user_id')->constrained('users');
-            $table->decimal('balance');
+            $table->double('balance')->unsigned()->default(0);
+            $table->double('balance_lock')->unsigned()->default(0);
+            $table->string('currency', 8)->default(CurrencyEnums::IRR);
             $table->unsignedTinyInteger('status'); // WalletStatusEnum
             $table->timestamps();
         });

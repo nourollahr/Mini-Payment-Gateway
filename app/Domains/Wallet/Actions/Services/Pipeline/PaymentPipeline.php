@@ -9,8 +9,6 @@ use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\CheckUserIsActive;
 use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\CheckWalletHasSufficientBalance;
 use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\CheckWalletIsActive;
 use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\ConfirmTwoStepVerification;
-use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\CreatePendingWalletTransaction;
-use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\ProcessPayment;
 use Illuminate\Pipeline\Pipeline;
 
 class PaymentPipeline
@@ -27,7 +25,6 @@ class PaymentPipeline
                 CheckWalletHasSufficientBalance::class,
                 CheckDailyLimit::class,
                 ConfirmTwoStepVerification::class,
-                CreatePendingWalletTransaction::class,
             ])
             ->thenReturn();
     }
@@ -43,7 +40,6 @@ class PaymentPipeline
                 CheckInvoiceNotExpired::class,
                 CheckDailyLimit::class,
                 ConfirmTwoStepVerification::class, // تایید نهایی کد 2FA
-                ProcessPayment::class,
             ])
             ->thenReturn();
     }

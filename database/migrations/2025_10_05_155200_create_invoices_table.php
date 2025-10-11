@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
+            $table->string('code')->nullable()->index();
             $table->foreignId('user_id')->constrained('users');
             $table->decimal('amount', 15, 2);
             $table->unsignedTinyInteger('status'); // InvoiceStatusEnum

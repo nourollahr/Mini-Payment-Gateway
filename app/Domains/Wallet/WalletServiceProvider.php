@@ -20,6 +20,8 @@ class WalletServiceProvider extends ServiceProvider
         $this->app->bind(WalletRepositoryInterface::class, WalletRepository::class);
         $this->app->bind(WalletTransactionRepositoryInterface::class, WalletTransactionRepository::class);
         $this->app->bind(DailyLimitRepositoryInterface::class, DailyLimitRepository::class);
+
+        $this->mergeConfigFrom(__DIR__.'/config/wallet.php', 'wallet');
     }
 
     public function boot(): void

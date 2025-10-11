@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('invoice_transactions', function (Blueprint $table) {
             $table->id();
-            $table->string('code')->nullable()->index();
             $table->foreignId('invoice_id')->constrained('invoices');
             $table->foreignId('wallet_id')->nullable()->constrained('wallets');
             $table->decimal('amount');
