@@ -47,7 +47,7 @@ class InvoiceServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Route::prefix('api')
-            ->middleware('api')
+            ->middleware(['api', 'auth:api'])
             ->group(__DIR__.'/routes/api.php');
     }
 }
