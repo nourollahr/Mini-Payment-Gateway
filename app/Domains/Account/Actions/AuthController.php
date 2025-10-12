@@ -46,7 +46,6 @@ class AuthController extends Controller
         }
 
 
-        dd($response);
         $response = Http::asForm()->post('/oauth/token', [
             'grant_type' => 'password',
             'client_id' => $passwordGrantClient['client_id'],
