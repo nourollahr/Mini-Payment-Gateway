@@ -2,19 +2,19 @@
 
 namespace App\Domains\Invoice\Actions;
 
-use App\Builders\DailyLimitBuilder;
-use App\Builders\WalletTransactionBuilder;
 use App\Domains\Account\Contracts\UserRepositoryInterface;
 use App\Domains\Invoice\Contracts\InvoiceRepositoryInterface;
 use App\Domains\Invoice\Contracts\InvoiceTransactionRepositoryInterface;
 use App\Domains\Invoice\Enums\InvoiceTransactionStatusEnum;
-use App\Domains\Wallet\Actions\Services\Pipeline\PaymentPipeline;
+use App\Domains\Wallet\Builders\DailyLimitBuilder;
+use App\Domains\Wallet\Builders\WalletTransactionBuilder;
 use App\Domains\Wallet\Contracts\DailyLimitRepositoryInterface;
 use App\Domains\Wallet\Contracts\WalletRepositoryInterface;
 use App\Domains\Wallet\Enums\DailyLimitTypeEnum;
 use App\Domains\Wallet\Enums\WalletStatusEnum;
 use App\Domains\Wallet\Enums\WalletTransactionStatusEnum;
 use App\Domains\Wallet\Enums\WalletTransactionTypeEnum;
+use App\Domains\Wallet\Pipelines\PaymentPipeline;
 use App\Domains\Wallet\Repositories\WalletTransactionRepository;
 use App\Http\Controllers\Controller;
 use App\SharedKernel\Constants\MorphMapConstants;
@@ -22,10 +22,13 @@ use App\SharedKernel\DTOs\DailyLimitDTO;
 use App\SharedKernel\DTOs\InvoiceDTO;
 use App\SharedKernel\DTOs\UserDTO;
 use App\SharedKernel\DTOs\WalletDTO;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use function Illuminate\Filesystem\join_paths;
 
 class PayInvoiceController extends Controller
 {
@@ -91,31 +94,39 @@ class PayInvoiceController extends Controller
             'dailyLimit' => $dailyLimitDTO,
         ]);
 
-        DB::transaction(function () use ($walletDTO, $invoiceDTO, $userDTO) {
-            $this->walletRepository->update([
-                'balance' => $walletDTO->balance - $invoiceDTO->amount,
-                'balance_lock' => $walletDTO->balance_lock + $invoiceDTO->amount,
-            ], $walletDTO->id);
+        try {
+            Cache::lock(join_paths('invoice_pay', $userDTO->id), 5)
+                ->block(1, function () use ($walletDTO, $invoiceDTO, $userDTO) {
 
-            // Builder Design Pattern
-            $walletTransaction = WalletTransactionBuilder::make()
-                ->forWallet($walletDTO->id)
-                ->forInvoice($invoiceDTO->id)
-                ->ownedBy(MorphMapConstants::USERS, $userDTO->id)
-                ->type(WalletTransactionTypeEnum::WITHDRAW)
-                ->amount($invoiceDTO->amount)
-                ->status(WalletTransactionStatusEnum::PAYMENT_PENDING)
-                ->build();
+                    return DB::transaction(function () use ($walletDTO, $invoiceDTO, $userDTO) {
+                        $this->walletRepository->lockForUpdate()->update([
+                            'balance' => $walletDTO->balance - $invoiceDTO->amount,
+                            'balance_lock' => $walletDTO->balance_lock + $invoiceDTO->amount,
+                        ], $walletDTO->id);
 
-            $this->walletTransactionRepository->create($walletTransaction->toArray());
+                        // Builder Design Pattern
+                        $walletTransaction = WalletTransactionBuilder::make()
+                            ->forWallet($walletDTO->id)
+                            ->forInvoice($invoiceDTO->id)
+                            ->ownedBy(MorphMapConstants::USERS, $userDTO->id)
+                            ->type(WalletTransactionTypeEnum::WITHDRAW)
+                            ->amount($invoiceDTO->amount)
+                            ->status(WalletTransactionStatusEnum::PAYMENT_PENDING)
+                            ->build();
 
-            $this->invoiceTransactionRepository->create([
-                'invoice_id' => $invoiceDTO->id,
-                'wallet_id' => $walletDTO->id,
-                'amount' => $invoiceDTO->amount,
-                'status' => InvoiceTransactionStatusEnum::PAYMENT_PENDING,
-            ]);
-        });
+                        $this->walletTransactionRepository->create($walletTransaction->toArray());
+
+                        $this->invoiceTransactionRepository->create([
+                            'invoice_id' => $invoiceDTO->id,
+                            'wallet_id' => $walletDTO->id,
+                            'amount' => $invoiceDTO->amount,
+                            'status' => InvoiceTransactionStatusEnum::PAYMENT_PENDING,
+                        ]);
+                    });
+                });
+        } catch (LockTimeoutException) {
+            //
+        }
 
         return response()->json(['message' => 'Verification code sent. Please confirm your payment.']);
     }

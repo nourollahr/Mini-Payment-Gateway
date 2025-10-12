@@ -5,6 +5,7 @@ namespace App\SharedKernel\Repositories\Contracts;
 use Illuminate\Database\Eloquent\Model;
 
 /**
+ * @method lockForUpdate()
  * @method findOrFail($id)
  * @method where($key, $value = null)
  */

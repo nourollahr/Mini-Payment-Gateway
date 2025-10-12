@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domains\Wallet\Actions\Services\Pipeline\Conditions;
+namespace App\Domains\Wallet\Pipelines\Conditions;
 
 use App\Domains\Invoice\Contracts\InvoiceRepositoryInterface;
 use App\Domains\Invoice\Enums\NotificationTypeEnum;

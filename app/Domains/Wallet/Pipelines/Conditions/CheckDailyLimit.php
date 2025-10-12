@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domains\Wallet\Actions\Services\Pipeline\Conditions;
+namespace App\Domains\Wallet\Pipelines\Conditions;
 
 use App\Domains\Wallet\Contracts\DailyLimitRepositoryInterface;
 use App\Exceptions\PaymentException;

@@ -1,24 +1,26 @@
 <?php
 
-namespace App\Domains\Wallet\Actions\Services\Pipeline\Conditions;
+namespace App\Domains\Wallet\Pipelines\Conditions;
 
-use App\Domains\Account\Enums\UserStatusEnum;
 use App\Exceptions\PaymentException;
+use App\SharedKernel\DTOs\InvoiceDTO;
 use App\SharedKernel\DTOs\UserDTO;
 use Closure;
 
-class CheckUserIsActive
+class CheckInvoiceOwnership
 {
     /**
      * @throws PaymentException
      */
     public function handle($payload, Closure $next)
     {
+        /** @var InvoiceDTO $invoiceDTO */
+        $invoiceDTO = $payload['invoice'];
         /** @var UserDTO $userDTO */
         $userDTO = $payload['user'];
 
-        if ($userDTO->status !== UserStatusEnum::ACTIVE) {
-            throw PaymentException::userIsNotActive();
+        if ($invoiceDTO->user_id !== $userDTO->id) {
+            throw PaymentException::invoiceIsNotOwnership();
         }
 
         return $next($payload);

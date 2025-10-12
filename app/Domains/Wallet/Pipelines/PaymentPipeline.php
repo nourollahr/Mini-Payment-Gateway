@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Domains\Wallet\Actions\Services\Pipeline;
+namespace App\Domains\Wallet\Pipelines;
 
-use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\CheckDailyLimit;
-use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\CheckInvoiceNotExpired;
-use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\CheckInvoiceOwnership;
-use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\CheckUserIsActive;
-use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\CheckWalletHasSufficientBalance;
-use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\CheckWalletIsActive;
-use App\Domains\Wallet\Actions\Services\Pipeline\Conditions\ConfirmTwoStepVerification;
+use App\Domains\Wallet\Pipelines\Conditions\CheckDailyLimit;
+use App\Domains\Wallet\Pipelines\Conditions\CheckInvoiceNotExpired;
+use App\Domains\Wallet\Pipelines\Conditions\CheckInvoiceOwnership;
+use App\Domains\Wallet\Pipelines\Conditions\CheckUserIsActive;
+use App\Domains\Wallet\Pipelines\Conditions\CheckWalletHasSufficientBalance;
+use App\Domains\Wallet\Pipelines\Conditions\CheckWalletIsActive;
+use App\Domains\Wallet\Pipelines\Conditions\ConfirmTwoStepVerification;
 use Illuminate\Pipeline\Pipeline;
 
 class PaymentPipeline

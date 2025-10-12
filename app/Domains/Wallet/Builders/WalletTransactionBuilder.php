@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Builders;
+namespace App\Domains\Wallet\Builders;
 
 use App\Domains\Wallet\Enums\WalletTransactionStatusEnum;
 use App\Domains\Wallet\Enums\WalletTransactionTypeEnum;

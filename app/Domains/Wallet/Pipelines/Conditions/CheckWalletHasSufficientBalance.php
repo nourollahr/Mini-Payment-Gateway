@@ -1,24 +1,26 @@
 <?php
 
-namespace App\Domains\Wallet\Actions\Services\Pipeline\Conditions;
+namespace App\Domains\Wallet\Pipelines\Conditions;
 
-use App\Domains\Wallet\Enums\WalletStatusEnum;
 use App\Exceptions\PaymentException;
+use App\SharedKernel\DTOs\InvoiceDTO;
 use App\SharedKernel\DTOs\WalletDTO;
 use Closure;
 
-class CheckWalletIsActive
+class CheckWalletHasSufficientBalance
 {
     /**
      * @throws PaymentException
      */
     public function handle($payload, Closure $next)
     {
+        /** @var InvoiceDTO $invoiceDTO */
+        $invoiceDTO = $payload['invoice'];
         /** @var WalletDTO $walletDTO */
         $walletDTO = $payload['wallet'];
 
-        if ($walletDTO->status !== WalletStatusEnum::ACTIVE) {
-            throw PaymentException::walletIsNotActive();
+        if ($walletDTO->balance < $invoiceDTO->amount) {
+            throw PaymentException::insufficientBalance();
         }
 
         return $next($payload);
