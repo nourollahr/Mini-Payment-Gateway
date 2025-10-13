@@ -56,6 +56,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function findForPassport(string $username): User
+    {
+        return $this->where('username', $username)->first();
+    }
+
     public function wallet(): hasOne
     {
         return $this->hasOne(Wallet::class);
