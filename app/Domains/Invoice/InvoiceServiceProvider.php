@@ -40,12 +40,12 @@ class InvoiceServiceProvider extends ServiceProvider
         $this->app->bind(NotificationInterface::class, function ($app) {
             return $app->make('invoice.notifier.sms'); // default
         });
-
-        $this->loadJsonTranslationsFrom(__DIR__.'/lang'); // not working
     }
 
     public function boot(): void
     {
+        $this->loadJsonTranslationsFrom(__DIR__.'/lang');
+
         Route::prefix('api')
             ->middleware(['api', 'auth:api'])
             ->group(__DIR__.'/routes/api.php');

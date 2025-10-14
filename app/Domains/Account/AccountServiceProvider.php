@@ -18,6 +18,8 @@ class AccountServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->loadJsonTranslationsFrom(__DIR__.'/lang');
+
         Route::prefix('api')
             ->middleware('api')
             ->group(__DIR__.'/routes/api.php');

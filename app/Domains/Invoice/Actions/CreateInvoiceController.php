@@ -27,7 +27,7 @@ class CreateInvoiceController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Invoice created successfully.',
+            'message' => __('Invoice created successfully.'),
             'invoice' => $invoice,
         ]);
     }

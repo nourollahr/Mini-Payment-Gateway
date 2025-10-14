@@ -118,6 +118,6 @@ class VerifyInvoiceController extends Controller
             ], $dailyLimitDTO->id);
         });
 
-        return response()->json(['message' => 'Invoice verified and paid successfully']);
+        return response()->json(['message' => __('Invoice verified and paid successfully')]);
     }
 }

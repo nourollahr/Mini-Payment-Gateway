@@ -7,10 +7,16 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Laravel\Passport\Bridge\RefreshTokenRepository;
 
 class AuthController extends Controller
 {
+    public function __construct(
+        protected RefreshTokenRepository $refreshTokenRepository,
+    ) {}
+
     public function login(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -54,7 +60,7 @@ class AuthController extends Controller
         if ($response->failed()) {
             return response()->json([
                 'message' => 'Invalid refresh token',
-                'errors' => $response->json()
+                'errors' => $response->json(),
             ], 401);
         }
 
@@ -66,5 +72,32 @@ class AuthController extends Controller
             'expires_in' => $tokenData['expires_in'],
             'token_type' => $tokenData['token_type'],
         ]);
+    }
+
+    public function logout(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        if ($user) {
+            $accessToken = $user->currentAccessToken(); // logout one device
+            //  $user->tokens()->delete(); // logout all devices
+
+            if ($accessToken) {
+                DB::table('oauth_refresh_tokens')
+                    ->where('access_token_id', $accessToken->id)
+                    ->update(['revoked' => true]);
+            }
+
+            $accessToken?->delete();
+        }
+
+        return response()->json([
+            'message' => __('Logged out successfully'),
+        ]);
+    }
+
+    public function me(Request $request): JsonResponse
+    {
+        return response()->json($request->user());
     }
 }

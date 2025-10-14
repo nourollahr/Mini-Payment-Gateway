@@ -1,3 +1,5 @@
 {
-    "Verification code sent. Please confirm your payment." : "کد تأیید برای شما ارسال شد. لطفاً پرداخت را تأیید کنید."
+    "Verification code sent. Please confirm your payment." : "کد تأیید برای شما ارسال شد. لطفاً پرداخت را تأیید کنید.",
+    "Invoice created successfully.": "فاکتور با موفقیت ساخته شد.",
+    "Invoice verified and paid successfully": "فاکتور با موفقیت تأیید و پرداخت شد."
 }

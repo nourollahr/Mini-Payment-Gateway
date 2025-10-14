@@ -28,6 +28,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+
 use function Illuminate\Filesystem\join_paths;
 
 class PayInvoiceController extends Controller
@@ -128,6 +129,6 @@ class PayInvoiceController extends Controller
             //
         }
 
-        return response()->json(['message' => 'Verification code sent. Please confirm your payment.']);
+        return response()->json(['message' => __('Verification code sent. Please confirm your payment.')]);
     }
 }
