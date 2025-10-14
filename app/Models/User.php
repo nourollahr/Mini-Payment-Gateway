@@ -17,7 +17,7 @@ use Laravel\Passport\HasApiTokens;
  */
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
@@ -56,10 +56,10 @@ class User extends Authenticatable
         ];
     }
 
-    public function findForPassport(string $username): User
+    /*public function findForPassport(string $username): User
     {
         return $this->where('username', $username)->first();
-    }
+    }*/
 
     public function wallet(): hasOne
     {
