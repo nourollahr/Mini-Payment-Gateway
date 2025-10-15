@@ -3,6 +3,8 @@
 namespace App\Domains\Account\Actions;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -16,6 +18,11 @@ class AuthController extends Controller
     public function __construct(
         protected RefreshTokenRepository $refreshTokenRepository,
     ) {}
+
+    public function showLoginForm(): Factory|View
+    {
+        return view('auth.login');
+    }
 
     public function login(Request $request): JsonResponse
     {

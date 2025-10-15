@@ -43,4 +43,14 @@ return [
 
     'connection' => env('PASSPORT_CONNECTION'),
 
+    'website_client' => [
+        'id'                     => env('PASSPORT_WEBSITE_CLIENT_ID'),
+        'secret'                 => env('PASSPORT_WEBSITE_CLIENT_SECRET'),
+        'name'                   => 'DrDr Website User Grant Client',
+        'redirect'               => 'http://localhost:8000/',
+        'provider'               => 'users',
+        'personal_access_client' => false,
+        'password_client'        => true,
+        'revoked'                => false,
+    ],
 ];

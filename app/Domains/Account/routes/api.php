@@ -13,4 +13,4 @@ Route::post('/oauth/token', [AccessTokenController::class, 'issueToken']);
 Route::post('/logout', [AuthController::class, 'logout']);
 Route::get('/me', [AuthController::class, 'me']);
 
-Route::get('/oauth/authorize', [AuthorizationController::class, 'authorize'])->middleware(['auth', 'web']);
+//Route::get('/oauth/authorize', [AuthorizationController::class, 'authorize'])->middleware(['auth', 'web']);

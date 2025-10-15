@@ -23,5 +23,8 @@ class AccountServiceProvider extends ServiceProvider
         Route::prefix('api')
             ->middleware('api')
             ->group(__DIR__.'/routes/api.php');
+
+        Route::middleware('web')
+            ->group(__DIR__.'/routes/web.php');
     }
 }
