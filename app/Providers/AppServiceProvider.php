@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use App\Http\Responses\CustomAuthorizationViewResponse;
+use Laravel\Passport\Contracts\AuthorizationViewResponse as AuthorizationViewResponseContract;
 use Laravel\Passport\Passport;
 
 class AppServiceProvider extends ServiceProvider
@@ -10,7 +12,10 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Register any application services.
      */
-    public function register(): void {}
+    public function register(): void {
+        $this->app->bind(AuthorizationViewResponseContract::class, function ($app) {
+            return new CustomAuthorizationViewResponse();
+        });    }
 
     /**
      * Bootstrap any application services.

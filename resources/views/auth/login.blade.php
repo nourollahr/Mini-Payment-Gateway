@@ -35,7 +35,7 @@
         const data = Object.fromEntries(formData.entries());
 
         try {
-            const loginResponse = await fetch('/api/oauth/token', {
+            const loginResponse = await fetch('/oauth/token', {
                 method: 'POST',
                 headers: { 'Accept': 'application/json' },
                 body: new URLSearchParams(data)
